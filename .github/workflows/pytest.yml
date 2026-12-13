@@ -28,7 +28,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest allure-pytest
-
+          # 动态生成 config.ini
+      - name: Create Config File
+        run: |
+          mkdir -p config
+          echo "[login]" > config/config.ini
+          echo "username=${{ secrets.TEST_USER }}" >> config/config.ini
+          echo "password=${{ secrets.TEST_PWD }}" >> config/config.ini
       # 第4步：运行测试，生成 allure 结果数据
       - name: Run tests
         run: pytest --alluredir=./allure-results
