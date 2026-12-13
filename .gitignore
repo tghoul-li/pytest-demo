@@ -1,0 +1,16 @@
+config/config.ini
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 测试报告
+allure-results/
+allure-report/
+.pytest_cache/
+
+# IDE
+.idea/
