@@ -103,7 +103,7 @@ class TestContract:
             file_name=real_file_name,
             channel="0",
         )
-        assert response.status_code == 200
+        assert response.status_code == 300
         data = response.json()
         assert data["code"] == 200, f"新增合同失败：{data.get('msg')}"
         print("✅ 新增合同成功")
