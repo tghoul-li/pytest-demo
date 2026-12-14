@@ -12,7 +12,9 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 config = configparser.ConfigParser()
 config.read(os.path.join(ROOT_DIR, "config", "config.ini"), encoding="utf-8")
 real_password = config.get("login", "password")
-
+success_files = config.read('你的配置文件名.ini')
+print("成功读取的文件列表：", success_files)  # 如果输出是 []，说明文件根本没读到
+print("所有读取到的配置段：", config.sections())  # 看看里面到底有哪些 section
 # 3. 在文件最外层，直接读取 YAML 数据
 yaml_path = os.path.join(ROOT_DIR, "data", "login_data.yaml")
 with open(yaml_path, "r", encoding="utf-8") as f:
