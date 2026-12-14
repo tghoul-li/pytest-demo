@@ -38,7 +38,7 @@ class TestCourseUpdate:
         )
         print(f"====== 实际的请求URL: {response.request.url}")
         print(f"====== 实际发出的请求体: {response.request.body}")
-        assert response.status_code == 200
+        assert response.status_code == 300
         data = response.json()
         assert data["code"] == 200, f"修改失败：{data.get('msg')}"
         print("    修改成功")
